@@ -12060,6 +12060,12 @@ namespace Fusion
 				WriteGPointerToInt(elementType);
 				parenthesis = true;
 			}
+			else if (elementType is FuFloatingType) {
+				Write("(union { gpointer p; ");
+				Write(elementType.Name);
+				Write(" f; }) { ");
+				parenthesis = true;
+			}
 			else {
 				parenthesis = parent > FuPriority.Mul;
 				if (parenthesis)
@@ -12070,8 +12076,12 @@ namespace Fusion
 			WriteChar('(');
 			WriteUnstorage(obj);
 			WriteChar(')');
-			if (parenthesis)
-				WriteChar(')');
+			if (parenthesis) {
+				if (elementType is FuFloatingType)
+					Write(" }.f");
+				else
+					WriteChar(')');
+			}
 		}
 
 		void StartDictionaryLookup(string function, FuExpr obj, FuExpr key)

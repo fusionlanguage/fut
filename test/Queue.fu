@@ -13,11 +13,16 @@ public static class Test
 		qb.Enqueue(200);
 		int b = 222;
 		qb.Enqueue(b);
+		Queue<double>() qd;
+		qd.Enqueue(5.0);
+		qd.Enqueue(10.5);
+		qd.Dequeue();
 		Queue<string()>() q2;
 		q2.Clear();
 		q2.Enqueue("foo");
 		return q.Count == 2 && q.Dequeue() == 10 && q.Peek() == 15
 			&& qb.Dequeue() == 200 && qb.Peek() == 222
+			&& qd.Peek() == 10.5 && qd.Dequeue() == 10.5
 			&& q2.Peek() == "foo";
 	}
 }

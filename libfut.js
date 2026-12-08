@@ -12631,6 +12631,12 @@ export class GenC extends GenCCpp
 			this.#writeGPointerToInt(elementType);
 			parenthesis = true;
 		}
+		else if (elementType instanceof FuFloatingType) {
+			this.write("(union { gpointer p; ");
+			this.write(elementType.name);
+			this.write(" f; }) { ");
+			parenthesis = true;
+		}
 		else {
 			parenthesis = parent > FuPriority.MUL;
 			if (parenthesis)
@@ -12641,8 +12647,12 @@ export class GenC extends GenCCpp
 		this.writeChar(40);
 		this.#writeUnstorage(obj);
 		this.writeChar(41);
-		if (parenthesis)
-			this.writeChar(41);
+		if (parenthesis) {
+			if (elementType instanceof FuFloatingType)
+				this.write(" }.f");
+			else
+				this.writeChar(41);
+		}
 	}
 
 	#startDictionaryLookup(function_, obj, key)

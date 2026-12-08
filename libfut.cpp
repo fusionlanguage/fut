@@ -12609,6 +12609,12 @@ void GenC::writeQueueGet(std::string_view function, const FuExpr * obj, FuPriori
 		writeGPointerToInt(elementType);
 		parenthesis = true;
 	}
+	else if (dynamic_cast<const FuFloatingType *>(elementType)) {
+		write("(union { gpointer p; ");
+		write(elementType->name);
+		write(" f; }) { ");
+		parenthesis = true;
+	}
 	else {
 		parenthesis = parent > FuPriority::mul;
 		if (parenthesis)
@@ -12619,8 +12625,12 @@ void GenC::writeQueueGet(std::string_view function, const FuExpr * obj, FuPriori
 	writeChar('(');
 	writeUnstorage(obj);
 	writeChar(')');
-	if (parenthesis)
-		writeChar(')');
+	if (parenthesis) {
+		if (dynamic_cast<const FuFloatingType *>(elementType))
+			write(" }.f");
+		else
+			writeChar(')');
+	}
 }
 
 void GenC::startDictionaryLookup(std::string_view function, const FuExpr * obj, const FuExpr * key)
