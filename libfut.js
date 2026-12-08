@@ -12613,6 +12613,13 @@ export class GenC extends GenCCpp
 		this.write(type.id == FuId.N_INT_TYPE ? "GPOINTER_TO_SIZE(" : "GPOINTER_TO_INT(");
 	}
 
+	#writeGPointerToFloating(type)
+	{
+		this.write("(union { gpointer p; ");
+		this.write(type.name);
+		this.write(" f; }) { ");
+	}
+
 	#writeUnstorage(obj)
 	{
 		if (obj.type instanceof FuStorageType)
@@ -12632,9 +12639,7 @@ export class GenC extends GenCCpp
 			parenthesis = true;
 		}
 		else if (elementType instanceof FuFloatingType) {
-			this.write("(union { gpointer p; ");
-			this.write(elementType.name);
-			this.write(" f; }) { ");
+			this.#writeGPointerToFloating(elementType);
 			parenthesis = true;
 		}
 		else {
@@ -14147,9 +14152,7 @@ export class GenC extends GenCCpp
 			this.write("))");
 		}
 		else if (valueType instanceof FuFloatingType) {
-			this.write("(union { gpointer p; ");
-			this.write(valueType.name);
-			this.write(" f; }) { ");
+			this.#writeGPointerToFloating(valueType);
 			this.#startDictionaryLookup(function_, expr.left, expr.right);
 			this.write(") }.f");
 		}

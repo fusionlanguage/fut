@@ -12591,6 +12591,13 @@ void GenC::writeGPointerToInt(const FuType * type)
 	write(type->id == FuId::nIntType ? "GPOINTER_TO_SIZE(" : "GPOINTER_TO_INT(");
 }
 
+void GenC::writeGPointerToFloating(const FuType * type)
+{
+	write("(union { gpointer p; ");
+	write(type->name);
+	write(" f; }) { ");
+}
+
 void GenC::writeUnstorage(const FuExpr * obj)
 {
 	if (dynamic_cast<const FuStorageType *>(obj->type.get()))
@@ -12610,9 +12617,7 @@ void GenC::writeQueueGet(std::string_view function, const FuExpr * obj, FuPriori
 		parenthesis = true;
 	}
 	else if (dynamic_cast<const FuFloatingType *>(elementType)) {
-		write("(union { gpointer p; ");
-		write(elementType->name);
-		write(" f; }) { ");
+		writeGPointerToFloating(elementType);
 		parenthesis = true;
 	}
 	else {
@@ -14123,9 +14128,7 @@ void GenC::writeDictionaryIndexing(std::string_view function, const FuBinaryExpr
 		write("))");
 	}
 	else if (dynamic_cast<const FuFloatingType *>(valueType)) {
-		write("(union { gpointer p; ");
-		write(valueType->name);
-		write(" f; }) { ");
+		writeGPointerToFloating(valueType);
 		startDictionaryLookup(function, expr->left.get(), expr->right.get());
 		write(") }.f");
 	}

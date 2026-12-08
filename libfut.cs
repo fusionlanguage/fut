@@ -12042,6 +12042,13 @@ namespace Fusion
 			Write(type.Id == FuId.NIntType ? "GPOINTER_TO_SIZE(" : "GPOINTER_TO_INT(");
 		}
 
+		void WriteGPointerToFloating(FuType type)
+		{
+			Write("(union { gpointer p; ");
+			Write(type.Name);
+			Write(" f; }) { ");
+		}
+
 		void WriteUnstorage(FuExpr obj)
 		{
 			if (obj.Type is FuStorageType)
@@ -12061,9 +12068,7 @@ namespace Fusion
 				parenthesis = true;
 			}
 			else if (elementType is FuFloatingType) {
-				Write("(union { gpointer p; ");
-				Write(elementType.Name);
-				Write(" f; }) { ");
+				WriteGPointerToFloating(elementType);
 				parenthesis = true;
 			}
 			else {
@@ -13543,9 +13548,7 @@ namespace Fusion
 				Write("))");
 			}
 			else if (valueType is FuFloatingType) {
-				Write("(union { gpointer p; ");
-				Write(valueType.Name);
-				Write(" f; }) { ");
+				WriteGPointerToFloating(valueType);
 				StartDictionaryLookup(function, expr.Left, expr.Right!);
 				Write(") }.f");
 			}

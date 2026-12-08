@@ -3065,6 +3065,7 @@ private:
 	void writeGPointerCast(const FuType * type, const FuExpr * expr);
 	void writeAddressOf(const FuExpr * expr);
 	void writeGPointerToInt(const FuType * type);
+	void writeGPointerToFloating(const FuType * type);
 	void writeUnstorage(const FuExpr * obj);
 	void writeQueueGet(std::string_view function, const FuExpr * obj, FuPriority parent);
 	void startDictionaryLookup(std::string_view function, const FuExpr * obj, const FuExpr * key);
